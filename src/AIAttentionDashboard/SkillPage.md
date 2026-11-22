@@ -127,3 +127,4 @@ This works as a progress bar and also says what is happening right now.
   - Current: bold, in the same amber as the Working state (`#d18a00`).
   - Still to do: plain.
 - Line up the step numbers in a right-aligned column on every row, done or not, so the user can scan up and down them.
+- When every step is done, keep the title and the full progress bar, and replace the step list with one line, such as "✓ All 12 steps done".
