@@ -85,7 +85,7 @@ internal sealed class RealDashboardEnvironment(DashboardFiles files) : IDashboar
 
     public void OpenBrowser(Uri uri)
     {
-        if (CmuxBrowser.TryOpen(uri))
+        if (CmuxBrowser.TryOpen(uri) || WmuxBrowser.TryOpen(uri))
         {
             return;
         }

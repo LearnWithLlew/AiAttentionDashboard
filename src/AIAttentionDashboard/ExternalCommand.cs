@@ -5,8 +5,8 @@ namespace AIAttentionDashboard;
 /// <summary>Runs another program, such as a terminal multiplexer's command-line tool, and reads what it prints.</summary>
 internal static class ExternalCommand
 {
-    /// <returns>The command's output, or null if it couldn't start or failed.</returns>
-    public static string? Run(string fileName, string[] arguments)
+    /// <returns>The command's output, or null if it couldn't start, failed, or took longer than the timeout (10 seconds by default).</returns>
+    public static string? Run(string fileName, string[] arguments, TimeSpan? timeout = null)
     {
         var startInfo = new ProcessStartInfo(fileName)
         {
@@ -28,7 +28,7 @@ internal static class ExternalCommand
             }
             var output = process.StandardOutput.ReadToEndAsync();
             process.StandardError.ReadToEnd();
-            if (!process.WaitForExit(TimeSpan.FromSeconds(10)) || process.ExitCode != 0)
+            if (!process.WaitForExit(timeout ?? TimeSpan.FromSeconds(10)) || process.ExitCode != 0)
             {
                 return null;
             }

@@ -53,6 +53,7 @@ aiattentiondashboard --start
 
 This starts in this folder if it's not already started, and launches the HTML page in a browser.
 Inside cmux, it opens the page as a new browser tab in the pane it was run from.
+Inside wmux, it opens the page as a new browser tab too, but wmux puts it in the workspace's first unlocked pane (see [the known issues](processes/upstream-bugs.process.md#known-issues)).
 If a browser tab is already showing the dashboard, it reuses that tab instead of opening a new one.
 
 It also gives a small prompt back to Claude so that it understands how to get more information about where the HTML file it reads comes from.
