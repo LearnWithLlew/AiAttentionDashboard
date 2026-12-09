@@ -21,12 +21,15 @@ Keeping the dashboard current is easy to forget while you work, so hand it to a 
 
 ### If you are the main agent
 
-1. Run `aiattentiondashboard --start`.
-1. Start a background subagent on a small, fast model (in Claude Code, Haiku).
+1. The user starts the dashboard; don't run `--start` yourself.
+1. Start one background subagent on a small, fast model (in Claude Code, Haiku), and keep it alive for the whole session.
    Tell it: "You own the AI Attention Dashboard. Run `aiattentiondashboard --skill` and follow it as the dashboard subagent. I'll message you each time my state changes."
    If you know the user has accessibility needs, include them in that first message.
+1. Send every update to that same subagent (in Claude Code, with SendMessage).
+   Don't start a new one for each update.
 1. Follow the prime directive: send it a one-line message right before you start anything, and right after you finish.
    When you work through a list of steps, send the overall goal and the whole list once, then say which step you are on each time it changes.
+1. Each of its replies reminds you to keep it posted. Do what it says.
 1. Don't mention the dashboard or its status to the user; that's the subagent's job.
 1. Run `aiattentiondashboard --stop` when the session is over.
 
@@ -34,16 +37,23 @@ If you can't start subagents, follow the workflow below yourself.
 
 ### If you are the dashboard subagent
 
-- The main agent already started the dashboard, so skip `--start` and follow the rest of the workflow and this page.
+- You stay alive for the whole session.
+  After each reply, wait for the main agent's next message.
+- Start by running `aiattentiondashboard --status`.
+  It says whether the dashboard is running and prints the path of the HTML file it shows.
+- If the dashboard is not running, don't start it; the user does that.
+  Tell the main agent it isn't running, and run `--status` again when the next message arrives.
 - Turn each message into the page: set the state, show what matters, and remove anything stale.
 - Never ask the user anything; you only show what the main agent tells you.
 - Reply to the main agent with one short line, so its context stays small.
+- End every reply with this reminder: "Message me the next time you start or finish anything."
 - Leave `--stop` to the main agent.
 
 ## Workflow
 
-1. Run `aiattentiondashboard --start`.
-   It opens the dashboard in a browser and prints the path of the HTML file it shows.
+1. Run `aiattentiondashboard --status`.
+   It says whether the dashboard is running and prints the path of the HTML file it shows.
+   If it isn't running, the user starts it with `aiattentiondashboard --start`.
 1. Write the HTML file whenever something needs the user's attention, or when that changes.
 1. Run `aiattentiondashboard --refresh` after every write so the browser shows it.
 1. Run `aiattentiondashboard --stop` when the session is over.
