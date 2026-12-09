@@ -83,8 +83,14 @@ internal sealed class RealDashboardEnvironment(DashboardFiles files) : IDashboar
         return startInfo;
     }
 
-    public void OpenBrowser(Uri uri) =>
+    public void OpenBrowser(Uri uri)
+    {
+        if (CmuxBrowser.TryOpen(uri))
+        {
+            return;
+        }
         Process.Start(new ProcessStartInfo(uri.ToString()) { UseShellExecute = true })?.Dispose();
+    }
 
     public async Task<int?> RequestRefreshAsync(ServerInfo server)
     {

@@ -37,7 +37,7 @@ Run these from your project's folder:
 
 | Command | What it does |
 | - | - |
-| `aiattentiondashboard --start` | Starts the dashboard if needed, opens it in a browser, and prints the HTML file to write. |
+| `aiattentiondashboard --start` | Starts the dashboard if needed, opens it in a browser (in cmux, as a tab in the current pane), and prints the HTML file to write. |
 | `aiattentiondashboard --refresh` | Reloads the page after the HTML file changes. |
 | `aiattentiondashboard --size` | Prints the page's width and height, so content can fit without scrolling. |
 | `aiattentiondashboard --stop` | Stops the dashboard. |

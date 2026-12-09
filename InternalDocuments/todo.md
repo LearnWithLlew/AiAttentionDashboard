@@ -1,6 +1,6 @@
 # To-do
 
-1. Auto-launch the dashboard in cmux and wmux as a browser tab in the pane next to the terminal, the same way [SetupCmux.md](SetupCmux.md) does by hand.
+1. Auto-launch the dashboard in wmux as a browser tab in the pane it was launched from, as `--start` already does in cmux.
 1. Make the install give better instructions:
    1. Check the status first.
    1. Break the steps into smaller, more granular ones.

@@ -84,7 +84,9 @@ Ctrl-C in the server's terminal tab also stops it.
 
 `--serve` is hidden from `--help`, but it runs the server in the pane's terminal, where you can see it and stop it.
 
-`--start` launches the server and opens the page in your system browser, not in cmux.
+`--start` runs the server in the background, where you can't see it.
+Run inside cmux, it opens the page as a new browser tab in the pane it was run from, in place of your system browser.
+If cmux can't do that (for example, its browser is disabled), it falls back to your system browser.
 If a page is already connected, `--start` skips opening a browser.
 So you can open the cmux tab first, as above, and `--start` will still report the running server.
 
