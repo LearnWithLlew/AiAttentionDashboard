@@ -122,6 +122,7 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         output.WriteLine(running
             ? $"""
               The AI Attention Dashboard is running at {server!.BaseUri}
+              It shows the HTML file at: {files.HtmlPath}
               To keep it current, start a background subagent on a small, fast model.
               Tell it to run `aiattentiondashboard --skill` and follow it.
               """
