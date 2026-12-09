@@ -46,6 +46,14 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         return await root.Parse(args).InvokeAsync(new InvocationConfiguration { Output = output, Error = error });
     }
 
+    private const string KeepItCurrent = """
+        Keep it current with one dashboard subagent that stays alive for the whole session.
+        If you already have one, keep messaging it; don't start another.
+        Otherwise start a background subagent on a small, fast model, and tell it to run `aiattentiondashboard --skill` and follow it.
+        Message it each time you start, ask, or finish something.
+        If you are that subagent, or can't start one, follow `aiattentiondashboard --skill` yourself.
+        """;
+
     private static Option<bool> FlagOption(string name, string description) => new(name) { Description = description };
 
     private static Task<int> PrintAsync(TextWriter output, string page)
@@ -72,9 +80,7 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         output.WriteLine($"""
             The AI Attention Dashboard is {(alreadyRunning ? "already running" : "started")} at {server!.BaseUri}{(pageAlreadyOpen ? " and already open in a browser" : "")}
             It shows the HTML file at: {files.HtmlPath}
-            Keep it current by delegating it to a background subagent on a small, fast model.
-            Tell the subagent to run `aiattentiondashboard --skill` and follow it, then message it each time you start, ask, or finish something.
-            If you are that subagent, or can't start one, run `aiattentiondashboard --skill` and follow it yourself.
+            {KeepItCurrent}
             """);
         return 0;
     }
@@ -124,8 +130,7 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
             ? $"""
               The AI Attention Dashboard is running at {server!.BaseUri}
               It shows the HTML file at: {files.HtmlPath}
-              To keep it current, start a background subagent on a small, fast model.
-              Tell it to run `aiattentiondashboard --skill` and follow it.
+              {KeepItCurrent}
               """
             : """
               The AI Attention Dashboard is not running for this directory.

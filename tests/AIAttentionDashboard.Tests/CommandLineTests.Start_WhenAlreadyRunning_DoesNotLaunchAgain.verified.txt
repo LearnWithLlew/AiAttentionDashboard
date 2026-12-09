@@ -2,9 +2,11 @@
   Output:
 The AI Attention Dashboard is already running at http://127.0.0.1:6000/
 It shows the HTML file at: {WorkingFolder}/.local/aiattentiondashboard/dashboard.html
-Keep it current by delegating it to a background subagent on a small, fast model.
-Tell the subagent to run `aiattentiondashboard --skill` and follow it, then message it each time you start, ask, or finish something.
-If you are that subagent, or can't start one, run `aiattentiondashboard --skill` and follow it yourself.
+Keep it current with one dashboard subagent that stays alive for the whole session.
+If you already have one, keep messaging it; don't start another.
+Otherwise start a background subagent on a small, fast model, and tell it to run `aiattentiondashboard --skill` and follow it.
+Message it each time you start, ask, or finish something.
+If you are that subagent, or can't start one, follow `aiattentiondashboard --skill` yourself.
 ,
   Error: ,
   Calls: [
