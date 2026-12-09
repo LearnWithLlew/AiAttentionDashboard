@@ -2,7 +2,7 @@
   Output:
 AI Attention Dashboard version {Version}
 The AI Attention Dashboard is not running for this directory.
-To use it, run `aiattentiondashboard --start`.
+Ask the user whether to start it, and run `aiattentiondashboard --start` only if they say yes.
 ,
   Error: ,
   Calls: [

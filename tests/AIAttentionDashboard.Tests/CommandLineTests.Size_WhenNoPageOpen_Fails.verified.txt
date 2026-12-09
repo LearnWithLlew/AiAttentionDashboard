@@ -2,7 +2,7 @@
   ExitCode: 1,
   Output: ,
   Error:
-No dashboard page is open to measure. Run `aiattentiondashboard --start` first.
+No dashboard page is open to measure. Ask the user whether to start it, and run `aiattentiondashboard --start` only if they say yes.
 ,
   Calls: [
     RequestPageSize(port 6000)

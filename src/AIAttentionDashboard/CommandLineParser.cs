@@ -46,6 +46,8 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         return await root.Parse(args).InvokeAsync(new InvocationConfiguration { Output = output, Error = error });
     }
 
+    private const string UserStarts = "Ask the user whether to start it, and run `aiattentiondashboard --start` only if they say yes.";
+
     private const string KeepItCurrent = """
         Keep it current with one dashboard subagent that stays alive for the whole session.
         If you already have one, keep messaging it; don't start another.
@@ -91,11 +93,11 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         var reloaded = server is null ? null : await environment.RequestRefreshAsync(server);
         if (reloaded is null)
         {
-            error.WriteLine("The dashboard is not running. Run `aiattentiondashboard --start` first.");
+            error.WriteLine($"The dashboard is not running. {UserStarts}");
             return 1;
         }
         output.WriteLine(reloaded == 0
-            ? "Refreshed, but no browser page is connected. Run `aiattentiondashboard --start` to open one."
+            ? "Refreshed, but no browser page is connected. Running `aiattentiondashboard --start` again opens one."
             : $"Refreshed {reloaded} browser page(s).");
         return 0;
     }
@@ -106,7 +108,7 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
         var size = server is null ? null : await environment.RequestPageSizeAsync(server);
         if (size is null)
         {
-            error.WriteLine("No dashboard page is open to measure. Run `aiattentiondashboard --start` first.");
+            error.WriteLine($"No dashboard page is open to measure. {UserStarts}");
             return 1;
         }
         output.WriteLine($"The dashboard page is {size.Width} wide and {size.Height} tall, in CSS pixels. Make content that fits without scrolling.");
@@ -132,9 +134,9 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
               It shows the HTML file at: {files.HtmlPath}
               {KeepItCurrent}
               """
-            : """
+            : $"""
               The AI Attention Dashboard is not running for this directory.
-              To use it, run `aiattentiondashboard --start`.
+              {UserStarts}
               """);
         return 0;
     }

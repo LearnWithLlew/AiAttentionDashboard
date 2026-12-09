@@ -1,6 +1,6 @@
 ﻿{
   Output:
-Refreshed, but no browser page is connected. Run `aiattentiondashboard --start` to open one.
+Refreshed, but no browser page is connected. Running `aiattentiondashboard --start` again opens one.
 ,
   Error: ,
   Calls: [

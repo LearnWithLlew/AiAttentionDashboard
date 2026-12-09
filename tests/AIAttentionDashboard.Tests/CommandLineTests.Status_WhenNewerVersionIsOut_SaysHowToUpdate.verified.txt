@@ -4,7 +4,7 @@ AI Attention Dashboard version {Version}
 Version 999.0.0 is available. Update with `dotnet tool update --global AIAttentionDashboard`.
 After updating, run `aiattentiondashboard --install` and use it to update the /aiattentiondashboard command where it is already installed, so it matches the new version.
 The AI Attention Dashboard is not running for this directory.
-To use it, run `aiattentiondashboard --start`.
+Ask the user whether to start it, and run `aiattentiondashboard --start` only if they say yes.
 ,
   Error: ,
   Calls: [
