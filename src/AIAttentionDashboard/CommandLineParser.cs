@@ -118,6 +118,7 @@ internal sealed class CommandLineParser(DashboardFiles files, IDashboardEnvironm
             output.WriteLine(environment.IsStandalone
                 ? $"Version {latest} is available. Download it from https://github.com/LearnWithLlew/AiAttentionDashboard/releases/latest and replace the `aiattentiondashboard` on your PATH."
                 : $"Version {latest} is available. Update with `dotnet tool update --global AIAttentionDashboard`.");
+            output.WriteLine("After updating, run `aiattentiondashboard --install` and use it to update the /aiattentiondashboard command where it is already installed, so it matches the new version.");
         }
         output.WriteLine(running
             ? $"""
