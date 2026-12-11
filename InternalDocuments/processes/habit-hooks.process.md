@@ -21,6 +21,7 @@ These override the generic steps below.
 - There is no `quick_check.sh`. Use `./build-and-test` (about 10 seconds) and check its exit code.
   It is also the full static check.
 - Commit each fix with `bash tools/create-commit-message.sh proven refactor "<message>"`.
+  When riktig-cs made the whole change (not refused, no `--experimental`, no `--allow-...` option), use `completely_safe` instead of `proven`, which gives `. r`.
 - Stage only the files you changed; never `git add -A`.
 - Many `.cs` files use CRLF line endings. Keep them; a whole-file diff means you converted them.
 - Don't edit `.verified.*` snapshots. A failing snapshot means the change altered behavior: revert it.
