@@ -8,20 +8,9 @@ internal static class ExternalCommand
     /// <returns>The command's output, or null if it couldn't start, failed, or took longer than the timeout (10 seconds by default).</returns>
     public static string? Run(string fileName, string[] arguments, TimeSpan? timeout = null)
     {
-        var startInfo = new ProcessStartInfo(fileName)
-        {
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
-        foreach (var argument in arguments)
-        {
-            startInfo.ArgumentList.Add(argument);
-        }
         try
         {
-            using var process = Process.Start(startInfo);
+            using var process = Process.Start(CreateStartInfo(fileName, arguments));
             if (process is null)
             {
                 return null;
@@ -38,5 +27,21 @@ internal static class ExternalCommand
         {
             return null; // The program isn't installed.
         }
+    }
+
+    private static ProcessStartInfo CreateStartInfo(string fileName, string[] arguments)
+    {
+        var startInfo = new ProcessStartInfo(fileName)
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        foreach (var argument in arguments)
+        {
+            startInfo.ArgumentList.Add(argument);
+        }
+        return startInfo;
     }
 }
