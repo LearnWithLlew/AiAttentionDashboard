@@ -59,6 +59,16 @@ internal sealed class DashboardServer : IAsyncDisposable
         app.MapGet("/events", context => server().StreamEventsAsync(context));
         app.MapPost("/refresh", () => Results.Ok(server().Broadcast()));
         app.MapGet("/pages", () => Results.Ok(server().listeners.Count));
+        MapSizeRoutes(app, server);
+        app.MapPost("/stop", () =>
+        {
+            app.Lifetime.StopApplication();
+            return Results.Ok();
+        });
+    }
+
+    private static void MapSizeRoutes(WebApplication app, Func<DashboardServer> server)
+    {
         app.MapPost("/size", (PageSize size) => server().pageSize = size);
         app.MapGet("/size", async () =>
         {
@@ -66,11 +76,6 @@ internal sealed class DashboardServer : IAsyncDisposable
             return server().listeners.IsEmpty || server().pageSize is null
                 ? Results.NotFound()
                 : Results.Ok(server().pageSize);
-        });
-        app.MapPost("/stop", () =>
-        {
-            app.Lifetime.StopApplication();
-            return Results.Ok();
         });
     }
 
